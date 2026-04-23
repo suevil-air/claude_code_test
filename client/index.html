@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>养娃模拟器 - 从3岁到18岁</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 开始界面 -->
+  <div id="start-screen" class="screen">
+    <div class="start-card">
+      <h1>🌱 养娃模拟器</h1>
+      <p class="subtitle">从3岁到18岁，你的每一次选择，都将塑造一个生命。</p>
+      <div class="start-info">
+        <p>🎯 你将养育一个孩子度过16年时光</p>
+        <p>💡 每个年龄会遇到一个事件，做出你的选择</p>
+        <p>🌸 孩子的性格会被你的选择影响</p>
+        <p>🎉 18岁时，将揭晓最终的分化结果</p>
+      </div>
+      <button id="start-btn" class="btn btn-primary">开始养育</button>
+    </div>
+  </div>
+
+  <!-- 游戏界面 -->
+  <div id="game-screen" class="screen hidden">
+    <div class="game-container">
+      <!-- 顶部信息 -->
+      <div class="header">
+        <div class="age-display">
+          <span class="age-label">年龄</span>
+          <span id="age-value" class="age-value">5</span>
+          <span class="age-unit">岁</span>
+        </div>
+        <div class="progress-bar">
+          <div id="age-progress" class="progress-fill"></div>
+        </div>
+        <div class="age-range">3岁 → 18岁</div>
+      </div>
+
+      <!-- 性格面板 -->
+      <div class="traits-panel">
+        <div class="trait">
+          <div class="trait-header">
+            <span class="trait-icon">💗</span>
+            <span class="trait-name">敏感</span>
+            <span id="trait-sensitivity" class="trait-value">5</span>
+          </div>
+          <div class="trait-bar">
+            <div id="trait-bar-sensitivity" class="trait-fill sensitivity" style="width: 50%"></div>
+          </div>
+        </div>
+        <div class="trait">
+          <div class="trait-header">
+            <span class="trait-icon">👑</span>
+            <span class="trait-name">支配</span>
+            <span id="trait-dominance" class="trait-value">5</span>
+          </div>
+          <div class="trait-bar">
+            <div id="trait-bar-dominance" class="trait-fill dominance" style="width: 50%"></div>
+          </div>
+        </div>
+        <div class="trait">
+          <div class="trait-header">
+            <span class="trait-icon">🤗</span>
+            <span class="trait-name">依赖</span>
+            <span id="trait-attachment" class="trait-value">5</span>
+          </div>
+          <div class="trait-bar">
+            <div id="trait-bar-attachment" class="trait-fill attachment" style="width: 50%"></div>
+          </div>
+        </div>
+        <div class="trait">
+          <div class="trait-header">
+            <span class="trait-icon">🦅</span>
+            <span class="trait-name">独立</span>
+            <span id="trait-independence" class="trait-value">5</span>
+          </div>
+          <div class="trait-bar">
+            <div id="trait-bar-independence" class="trait-fill independence" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 事件区域 -->
+      <div id="event-area" class="event-area">
+        <div class="event-card">
+          <div class="event-age-tag">5岁的事件</div>
+          <p id="event-text" class="event-text">加载中...</p>
+        </div>
+      </div>
+
+      <!-- 选择按钮 -->
+      <div id="choices-area" class="choices-area">
+        <button class="btn choice-btn" data-index="0">选项一</button>
+        <button class="btn choice-btn" data-index="1">选项二</button>
+        <button class="btn choice-btn" data-index="2">选项三</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结局界面 -->
+  <div id="ending-screen" class="screen hidden">
+    <div class="ending-card">
+      <div id="ending-icon" class="ending-icon">🌸</div>
+      <h1 id="ending-title">分化结果</h1>
+      <div id="ending-subtitle" class="ending-subtitle">你的孩子最终变成了...</div>
+      <div class="ending-traits-summary">
+        <div class="ending-trait"><span>💗 敏感</span><span id="end-sensitivity">0</span></div>
+        <div class="ending-trait"><span>👑 支配</span><span id="end-dominance">0</span></div>
+        <div class="ending-trait"><span>🤗 依赖</span><span id="end-attachment">0</span></div>
+        <div class="ending-trait"><span>🦅 独立</span><span id="end-independence">0</span></div>
+      </div>
+      <p id="ending-description" class="ending-description"></p>
+      <button id="restart-btn" class="btn btn-primary">再来一次</button>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
